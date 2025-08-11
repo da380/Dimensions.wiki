@@ -33,7 +33,7 @@ From just these four base scales, the `Dimensions` class automatically provides 
 
 ---
 
-## Helper Classes for Simpler Usage 🛠️
+## Helper Classes for Simpler Usage 
 
 To simplify the setup for common scenarios, the library provides two intermediate helper classes you can inherit from instead.
 
