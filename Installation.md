@@ -34,8 +34,27 @@ If your project uses CMake, you can integrate Dimensions more cleanly using eith
 
 ###Using ```add_subdirectory```
 
-Clone the repository into your project, for example into a ```libs/``` directory.
+1. Clone the repository into your project, for example into a ```libs/``` directory.
 
 ```bash
-git clone [https://github.com/da380/Dimensions.git](https://github.com/da380/Dimensions.git) libs/Dimensions
+git clone https://github.com/da380/Dimensions.git libs/Dimensions
 ```
+
+2.In your main ```CMakeLists.txt```, add the library's directory and link it to your executable target.
+
+```cmake
+
+cmake_minimum_required(VERSION 3.11)
+project(MyAwesomeProject)
+
+# Add the Dimensions library from the subdirectory
+add_subdirectory(libs/Dimensions)
+
+# Add your executable
+add_executable(MyAwesomeProject main.cpp)
+
+# Link Dimensions to your target
+# This makes the headers available to your project
+target_link_libraries(MyAwesomeProject PRIVATE Dimensions::Dimensions)
+```
+
