@@ -1,4 +1,4 @@
-# `Dimensions.hpp`: A C++ Dimensional Analysis Framework
+# Outline of the library
 
 This library provides a lightweight, header-only C++ framework for performing compile-time dimensional analysis. It allows you to define a custom system of physical units by specifying a few base scales. The framework then automatically computes the scaling factors for a wide range of derived physical quantities and dimensionless constants.
 
