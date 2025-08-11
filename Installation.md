@@ -1,6 +1,6 @@
 # Installation
 
-**Dimensions** is a header-only library, which makes it very easy to integrate into your projects. The file ```Dimensions.hpp``` could simply be copied into your own project. Preferably, however, you should use CMake via the ```FetchContent``` method:
+**Dimensions** is a header-only library, which makes it very easy to integrate into your projects. The file [```Dimensions.hpp```](https://github.com/da380/Dimensions/blob/main/include/Dimensions/Dimensions.hpp) could simply be copied into your own project. Preferably, however, you should use CMake via the ```FetchContent``` method:
 
 1. Add the following to your ```CMakeLists.txt```:
 
