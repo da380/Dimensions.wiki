@@ -55,45 +55,58 @@ To use this helper, you only need to implement three methods in your final class
 
 ---
 
-## Example: Defining an SI Unit System 
+## Example: Astronomical Unit System 🪐
 
-Here's a simple example of how to define a standard SI unit system using the recommended `MechanicalMassDimensions` helper class.
+Here’s a more advanced example that defines a non-SI unit system. This system is common in astrophysics and uses the **Solar Mass** for mass, the **Astronomical Unit (AU)** for length, and the **Year** for time. This demonstrates how the library computes non-trivial scaling factors.
 
 ```cpp
 #include "Dimensions.hpp"
 #include <iostream>
+#include <iomanip>
 
 /**
- * @brief A concrete implementation for the International System of Units (SI).
+ * @brief A concrete implementation for an astronomical system of units.
  *
- * Inherits from the user-friendly MechanicalMassDimensions helper,
- * which allows us to define Mass directly instead of Density and sets
- * a default TemperatureScale of 1.0.
+ * This system uses Solar Masses, Astronomical Units (AU), and Years.
+ * We provide the scaling factor to convert from our unit back to the
+ * base SI unit (e.g., 1 AU = 1.496e11 meters).
  */
-class SI_Units final : public Dimensions::MechanicalMassDimensions<SI_Units> {
+class AstroUnits final : public Dimensions::MechanicalMassDimensions<AstroUnits> {
 public:
-  // For an SI system, the base scaling factors are all 1.0.
-  constexpr auto LengthScale() const noexcept { return 1.0; } // meters (m)
-  constexpr auto MassScale() const noexcept { return 1.0; }   // kilograms (kg)
-  constexpr auto TimeScale() const noexcept { return 1.0; }     // seconds (s)
+  // The scaling factor for length is 1 AU in meters.
+  constexpr auto LengthScale() const noexcept { return 1.495978707e11; }
+
+  // The scaling factor for mass is 1 Solar Mass in kilograms.
+  constexpr auto MassScale() const noexcept { return 1.98847e30; }
+
+  // The scaling factor for time is 1 Year in seconds.
+  constexpr auto TimeScale() const noexcept { return 3.15576e7; }
 };
 
 int main() {
-  // Create a constexpr instance of our unit system.
-  constexpr SI_Units si;
+  // Create a constexpr instance of our astronomical unit system.
+  constexpr AstroUnits astro;
 
-  // Now, you can get the scaling factors for any derived quantity.
-  // For SI units, the force scale is 1.0 (1 kg·m/s² = 1 Newton).
-  std::cout << "Force Scale (N): " << si.ForceScale() << std::endl;
+  // Set precision for cleaner output.
+  std::cout << std::fixed << std::setprecision(4);
 
-  // The energy scale is 1.0 (1 kg·m²/s² = 1 Joule).
-  std::cout << "Energy Scale (J): " << si.EnergyScale() << std::endl;
+  // Get the scaling factor for velocity.
+  // This value converts a velocity in [AU/Year] to [m/s].
+  std::cout << "Velocity Scale (1 AU/Year in m/s): "
+            << astro.VelocityScale() << std::endl;
 
-  // This will calculate the dimensionless value of G in the SI system.
-  // Because the scales are 1.0, this returns the standard value of G.
-  std::cout << "Dimensionless G: " << si.GravitationalConstant() << std::endl;
+  // Get the scaling factor for energy.
+  // This converts energy in [M_sun * (AU/Year)^2] to Joules.
+  std::cout << "Energy Scale (to Joules): "
+            << std::scientific << astro.EnergyScale() << std::endl;
+
+  // This calculates the dimensionless value of the Gravitational Constant (G)
+  // in this specific unit system. In a system of Solar Masses, AU, and Years,
+  // G is approximately 4*pi^2.
+  std::cout << std::fixed << "Dimensionless G in this system: "
+            << astro.GravitationalConstant() << std::endl;
 
   return 0;
 }
-
+```
 
