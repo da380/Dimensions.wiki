@@ -55,7 +55,7 @@ To use this helper, you only need to implement three methods in your final class
 
 ---
 
-## Example: Defining an SI Unit System ⚙️
+## Example: Defining an SI Unit System 
 
 Here's a simple example of how to define a standard SI unit system using the recommended `MechanicalMassDimensions` helper class.
 
