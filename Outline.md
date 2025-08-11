@@ -57,7 +57,7 @@ To use this helper, you only need to implement three methods in your final class
 
 ## Example: Astronomical Unit System 🪐
 
-Here’s a more advanced example that defines a non-SI unit system. This system is common in astrophysics and uses the **Solar Mass** for mass, the **Astronomical Unit (AU)** for length, and the **Year** for time. This demonstrates how the library computes non-trivial scaling factors.
+Here is an example that defines a non-SI unit system. This system is common in astrophysics and uses the **Solar Mass** for mass, the **Astronomical Unit (AU)** for length, and the **Year** for time. This demonstrates how the library computes non-trivial scaling factors.
 
 ```cpp
 #include "Dimensions.hpp"
